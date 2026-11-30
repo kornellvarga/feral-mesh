@@ -10,7 +10,11 @@ Repair and edit polygon meshes in JavaScript, with a bridge to three.js.
 - **Polygons, not just triangles.** Quads and n-gons stay quads and n-gons; UVs and per-face materials survive every
   operation.
 
-Status: 0.1.0, private, not published, licence not chosen yet.
+Status: 0.1.0, early. MIT licence.
+
+```powershell
+npm install feral-mesh three
+```
 
 ## Quick start (three.js)
 
@@ -136,5 +140,9 @@ npm run typecheck
 npm run build     # dist/ with .d.ts
 ```
 
-Origin: extracted from the Feral3D modeller (`feral3D`, branch `feat/review-flow`, commit `22c64c6`). See `NOTES.md`
-for what changed in the extraction and what is still open.
+Origin: extracted from the modelling core of Feral3D, a 3D editor by the same author. See `NOTES.md` for what changed
+in the extraction and what is still open.
+
+## Licence
+
+MIT, see `LICENSE`.

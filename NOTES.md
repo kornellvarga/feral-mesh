@@ -1,11 +1,11 @@
 # feral-mesh notes
 
-Resume point, updated 2026-11-29.
+Development notes and resume point, updated 2026-11-30.
 
 ## Where it came from
 
-Extracted on 2026-11-29 from Feral3D's modeller core, `D:\PROJECT\feral3D-review-flow` (branch `feat/review-flow`,
-commit `22c64c69db32a9043436c0830d9fe49aabbd0545`), as a standalone package scoped to two things: repairing generated
+Extracted on 2026-11-29 from Feral3D's modeller core (the author's private `feral3D` repository, branch
+`feat/review-flow`, commit `22c64c6`), as a standalone package scoped to two things: repairing generated
 or scanned meshes, and Maya-style editing operations, both usable from three.js. Feral3D itself was not changed.
 
 | Here | Came from (`src/modeler/…`) | Change |
@@ -29,7 +29,7 @@ selection, transforms.
 Worth porting back to Feral3D; each has a test here.
 
 1. `conformNormals` propagated winding through crowded (3+ face) edges, which flips correct regions: on the
-   LivingHistory dragon it flipped 1,698 faces where 2 were wrong. Now it propagates only across 2-face edges
+   test dragon (below) it flipped 1,698 faces where 2 were wrong. Now it propagates only across 2-face edges
    (`tests/orientation.test.ts`).
 2. `conformNormals` pointed open shells "outward" by signed volume, which means nothing for an open surface. Now open
    shells keep their majority winding.
@@ -67,7 +67,8 @@ Not changed, by decision: the bridge's grid weld (documented in the README inste
 
 - `npm test`: 228 tests pass (200 ported, 28 new). `npm run typecheck` clean. `npm run build` emits ESM and `.d.ts`;
   the three entry points import from plain Node.
-- Real mesh: `LivingHistory/output/dragon-1113/model/dragon.glb` (Blender export, 18.5k triangles, 32 primitives).
+- Real mesh: a game dragon from another of the author's projects (Blender glTF export, 18.5k triangles, 32
+  primitives; not included here).
   With the first junk defaults, repair would have removed 906 faces, including mirrored pairs of armour plates; the
   defaults are now conservative (loose pieces of at most 3 faces; crumbs opt-in) and remove 42 faces (fins, hanging
   faces, 2 stray triangles). Looked at in the demo: no visible part missing. Not yet tried on a raw Tripo or Meshy
@@ -76,10 +77,13 @@ Not changed, by decision: the bridge's grid weld (documented in the README inste
 
 ## Open
 
-- Name and licence: `feral-mesh` is a working name, `"license": "UNLICENSED"`, `"private": true`. MIT gets the most
-  users; AGPL keeps others from closing it. Check the npm name before publishing.
 - Try `repairMesh` on raw generated meshes (Tripo, Meshy) and tune the opt-in junk settings on them.
-- Speed: 5 to 10 s for 200k triangles (idle vs busy machine). Next wins: fewer topology rebuilds between steps, an option to skip the
-  `before` report, removing loose junk with `deleteFaces` instead of `trimFaces`.
-- Publish steps (all need Kornel's go): licence file, npm name, public repo, hosted demo.
+- Speed: 5 to 10 s for 200k triangles (idle vs busy machine). Next wins: fewer topology rebuilds between steps, an
+  option to skip the `before` report, removing loose junk with `deleteFaces` instead of `trimFaces`.
+- A hosted demo (the demo page loads three.js and `dist/` from `node_modules`; a hosted copy needs a CDN import map).
 - Port the fixes above back into Feral3D.
+
+## Release
+
+- 2026-11-30: name `feral-mesh` (free on npm and GitHub), MIT licence (chosen for adoption: the three.js ecosystem
+  is MIT, and copyleft keeps libraries out of closed projects). Public at github.com/kornellvarga/feral-mesh.

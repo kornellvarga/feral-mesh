@@ -1,9 +1,17 @@
 {
   "name": "feral-mesh",
   "version": "0.1.0",
-  "private": true,
   "description": "Repair and edit polygon meshes for three.js: weld, clean up, mend holes, trim junk, extrude, bevel, edge loops, bridge, subdivide.",
-  "license": "UNLICENSED",
+  "license": "MIT",
+  "author": "Kornél Lajos Varga (https://feralicious.games)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kornellvarga/feral-mesh.git"
+  },
+  "homepage": "https://github.com/kornellvarga/feral-mesh#readme",
+  "bugs": {
+    "url": "https://github.com/kornellvarga/feral-mesh/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -21,13 +29,15 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "src"
   ],
   "engines": {
     "node": ">=18"
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
+    "prepack": "npm run build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "bench": "npm run build && node examples/benchmark.mjs",
@@ -60,11 +70,21 @@
     "threejs",
     "mesh",
     "mesh-repair",
+    "mesh-cleanup",
+    "hole-filling",
+    "weld",
     "polygon",
+    "quad",
     "modeling",
     "extrude",
     "bevel",
     "edge-loop",
+    "subdivision",
+    "catmull-clark",
+    "gltf",
+    "obj",
+    "csg",
+    "3d",
     "geometry"
   ]
 }
