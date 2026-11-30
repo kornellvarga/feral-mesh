@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>feral-mesh repair demo</title>
+  <style>
+    :root { --bg: #15171a; --panel: #1f2226; --text: #e6e6e6; --muted: #9aa0a6; --accent: #7cc4ff; --junk: #ff5a4e; --rim: #ffd34e; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+    body { display: grid; grid-template-rows: auto 1fr; }
+    header { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; padding: 10px 16px; background: var(--panel); }
+    header h1 { font-size: 15px; margin: 0 8px 0 0; }
+    label { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+    input[type="number"] { width: 64px; background: var(--bg); color: var(--text); border: 1px solid #3a3f45; border-radius: 4px; padding: 2px 4px; }
+    button { background: #2d333a; color: var(--text); border: 1px solid #3a3f45; border-radius: 4px; padding: 5px 10px; cursor: pointer; }
+    button:disabled { opacity: 0.4; cursor: default; }
+    main { position: relative; min-height: 0; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .tag { position: absolute; top: 10px; padding: 3px 8px; border-radius: 4px; background: #000a; font-size: 12px; }
+    .tag.left { left: 12px; } .tag.right { left: calc(50% + 12px); }
+    /* Narrow screens: input on top, repaired below (demo.js splits the canvas the same way). */
+    @media (max-width: 700px) {
+      .tag.right { left: 12px; top: calc(50% + 10px); }
+      #report { left: 12px; right: 12px; max-width: none; max-height: 30%; overflow: auto; }
+    }
+    #report { position: absolute; right: 12px; bottom: 12px; max-width: min(420px, calc(100% - 24px)); background: #000c; border-radius: 6px; padding: 10px 12px; font-size: 12px; }
+    #report table { border-collapse: collapse; width: 100%; }
+    #report td, #report th { padding: 1px 6px; text-align: right; }
+    #report td:first-child, #report th:first-child { text-align: left; color: var(--muted); }
+    #drop { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); pointer-events: none; }
+    #drop[hidden], #report[hidden] { display: none; }
+    .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/node_modules/three/build/three.module.js",
+        "three/addons/": "/node_modules/three/examples/jsm/",
+        "feral-mesh": "/dist/index.js",
+        "feral-mesh/three": "/dist/three/index.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>feral-mesh · repair</h1>
+    <input id="file" type="file" accept=".glb,.gltf,.obj">
+    <label><input id="weld" type="checkbox" checked> weld</label>
+    <label><input id="junk" type="checkbox" checked> junk: loose pieces up to <input id="looseFaces" type="number" min="0" step="1" value="3"> faces</label>
+    <label><input id="crumbs" type="checkbox"> crumbs</label>
+    <label><input id="holes" type="checkbox" checked> holes up to <input id="maxHoleEdges" type="number" min="3" step="1" value="16"> edges</label>
+    <label><input id="normals" type="checkbox" checked> normals</label>
+    <label><input id="quads" type="checkbox"> quads</label>
+    <button id="run" disabled>Repair</button>
+    <button id="obj" disabled>Download OBJ</button>
+    <button id="glb" disabled>Download GLB</button>
+  </header>
+  <main id="view">
+    <canvas id="canvas"></canvas>
+    <div class="tag left">Input · <span class="swatch" style="background: var(--junk)"></span>junk to remove · <span class="swatch" style="background: var(--rim)"></span>open rims</div>
+    <div class="tag right">Repaired · <span class="swatch" style="background: var(--rim)"></span>rims left open</div>
+    <div id="drop">Drop a .glb, .gltf or .obj here, or pass ?src=URL</div>
+    <div id="report" hidden></div>
+  </main>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>
